@@ -1,0 +1,33 @@
+name: Build SkinForge APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Extrair projeto
+        run: |
+          unzip SkinForge-0.1.0-source.zip -d projeto
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compilar APK
+        working-directory: projeto/SkinForge-0.1.0
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SkinForge-0.1.0-debug
+          path: projeto/SkinForge-0.1.0/app/build/outputs/apk/debug/app-debug.apk
