@@ -15,12 +15,9 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          
 
-      - name: Configurar Android
-        uses: android-actions/setup-android@v3
-
-      - name: Instalar ferramentas Android
+     - name: Instalar ferramentas Android
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extrair projeto
